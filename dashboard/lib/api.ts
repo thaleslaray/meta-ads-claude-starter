@@ -1,6 +1,7 @@
 "use client";
 
 import useSWR, { useSWRConfig } from "swr";
+import { apiFetch } from "./auth";
 import type {
   AccountsResponse,
   Quota,
@@ -12,7 +13,7 @@ import type {
 export const fetcher = async (url: string) => {
   // cache: 'no-store' defeats browser HTTP cache — dashboard data is
   // mutable and SWR handles its own in-memory caching.
-  const r = await fetch(url, { cache: "no-store" });
+  const r = await apiFetch(url);
   if (!r.ok) {
     const txt = await r.text();
     throw new Error(`${r.status}: ${txt}`);
@@ -117,7 +118,7 @@ export async function mutateStatus(
   campaignId: string,
   newStatus: "ACTIVE" | "PAUSED"
 ) {
-  const r = await fetch(`/api/campaign/${campaignId}/status`, {
+  const r = await apiFetch(`/api/campaign/${campaignId}/status`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ new_status: newStatus, user_confirmed: true }),
@@ -133,7 +134,7 @@ export async function mutateBudget(
   campaignId: string,
   dailyBudgetBrl: number
 ) {
-  const r = await fetch(`/api/campaign/${campaignId}/budget`, {
+  const r = await apiFetch(`/api/campaign/${campaignId}/budget`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

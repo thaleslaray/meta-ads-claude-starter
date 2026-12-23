@@ -1,10 +1,8 @@
 This is an internal business app used exclusively by [ORG_NAME] to
 manage the company's own Meta ad campaigns via the Marketing API.
 
-The dashboard is publicly accessible (read-only landing) at
-[APP_URL] — the reviewer can verify it loads. However, write
-operations (pause/activate, budget update) are protected behind our
-internal team's access and cannot be exercised by external reviewers.
+The dashboard is available at [APP_URL] and is protected by a
+password. Reviewer password: [DASHBOARD_PASSWORD]
 
 Authentication: All Marketing API calls are made server-to-server
 using a System User access token tied to our verified Business
@@ -29,6 +27,7 @@ not access any third-party ad accounts.
 PLACEHOLDERS:
 - [ORG_NAME]   : business name
 - [APP_URL]    : live dashboard URL
+- [DASHBOARD_PASSWORD] : the DASHBOARD_SECRET value set on the server
 - [BM_ID]      : Business Manager ID (numeric)
 - [DURATION]   : video length, e.g., "1min07s"
 - [N]          : number of ad accounts

@@ -20,13 +20,15 @@ set -euo pipefail
 ACCOUNT="${1:?usage: verify-tier.sh <account_id> <api_base_url>}"
 BASE="${2:?missing api base url, e.g. https://app.example.com}"
 
+AUTH="Authorization: Bearer ${DASHBOARD_SECRET:?export DASHBOARD_SECRET (the dashboard password)}"
+
 echo "1. Triggering real Marketing API read…"
-curl -s "$BASE/api/account/$ACCOUNT/insights-with-delta?date_preset=today" \
-  -o /tmp/_verify_insights.json -w "  HTTP: %{http_code}\n"
+curl -s -H "$AUTH" "$BASE/api/account/$ACCOUNT/insights-with-delta?date_preset=today" \
+  -o /dev/null -w "  HTTP: %{http_code}\n"
 
 echo ""
 echo "2. Reading current quota / tier…"
-QUOTA="$(curl -s "$BASE/api/quota?account_id=$ACCOUNT")"
+QUOTA="$(curl -s -H "$AUTH" "$BASE/api/quota?account_id=$ACCOUNT")"
 echo "  $QUOTA"
 
 echo ""

@@ -148,11 +148,11 @@ This makes a real read call, then queries the quota endpoint, and confirms `ads_
 
 ## Phase 6 — Take down the demo URL (security hygiene)
 
-**Critical:** the demo dashboard deployed for App Review (e.g. on Vercel) exposes **read AND write** endpoints with your real Meta credentials. Reviewer needed it to verify the use case — but once approved, leaving it public is a footgun:
+**Critical:** the demo dashboard deployed for App Review (e.g. on Vercel) exposes **read AND write** endpoints with your real Meta credentials. The only barrier is the `DASHBOARD_SECRET` password, which you shared with the reviewer:
 
-- Anyone who guesses the URL can call `/api/campaign/{id}/budget` or `/api/campaign/{id}/status` with no auth on top of the public route.
-- The HITL flow is enforced by Claude Code (the operator), not by the HTTP layer — direct HTTP calls bypass it.
-- Audit log + rate limiter still apply, but the worst case is real money spent / campaigns paused on real ads.
+- Anyone who has that password can call `/api/campaign/{id}/budget` or `/api/campaign/{id}/status` directly.
+- The HITL flow is enforced by the UI and by Claude Code, not by the HTTP layer: a direct HTTP call with the password sends `user_confirmed: true` on its own.
+- The worst case is real money spent / campaigns paused on real ads.
 
 **Operational use of the MCP does NOT need this URL.** The MCP runs locally inside Claude Code with the same credentials — the dashboard was a one-time demo artifact for the reviewer.
 

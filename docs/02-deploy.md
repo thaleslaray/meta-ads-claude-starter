@@ -37,7 +37,10 @@ vercel env add META_APP_SECRET production
 vercel env add META_BM_ID production
 vercel env add META_AD_ACCOUNTS production
 vercel env add ORG_NAME production
+vercel env add DASHBOARD_SECRET production   # senha do dashboard
 ```
+
+`DASHBOARD_SECRET` é a senha do dashboard: sem ela (ou com menos de 16 caracteres) a API responde 503 e nada funciona. Gere uma com `openssl rand -hex 24` e guarde: é a mesma que você digita na tela de entrada e passa ao analista da Meta nas instruções do App Review.
 
 **Atenção:** ao adicionar `META_APP_SECRET`, garanta que **NÃO** tem espaço/quebra de linha no final. Use `printf` se necessário:
 
@@ -65,8 +68,11 @@ URL recomendada: subdomínio do site marketing (ex: `meta.escoladeautomacao.com.
 ## 6. Smoke test
 
 ```bash
-# Deve retornar 200 com lista de contas
-curl https://seu-dominio/api/accounts
+# Sem senha: tem que recusar (401)
+curl -i https://seu-dominio/api/accounts
+
+# Com a senha: 200 com a lista de contas
+curl -H "Authorization: Bearer $DASHBOARD_SECRET" https://seu-dominio/api/accounts
 ```
 
 Resposta esperada:

@@ -35,3 +35,6 @@ audit_logs/
 # Build artifacts
 *.log
 coverage/
+
+# Relatórios das contas (scripts/warmup.py --save)
+reports/

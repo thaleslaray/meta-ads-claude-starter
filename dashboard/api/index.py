@@ -9,6 +9,7 @@ Vercel). This is acceptable for an App Review demo — production data
 lives in Meta's APIs, not in our function.
 """
 
+import hmac
 import os
 import sys
 
@@ -19,6 +20,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 os.environ.setdefault("META_ADS_AUDIT_DIR", "/tmp/audit_logs")
 
 from fastapi import FastAPI, HTTPException, Query  # noqa: E402
+from fastapi.responses import JSONResponse  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 from meta_ads_mcp.audit import get_audit_log  # noqa: E402
@@ -47,6 +49,24 @@ WRITE_COST = 3
 app = FastAPI(title="Meta Ads — Operations Dashboard (Vercel)")
 
 
+MIN_SECRET_LENGTH = 16
+
+
+# Every route goes through here. No DASHBOARD_SECRET, no access (fail closed).
+@app.middleware("http")
+async def require_secret(request, call_next):
+    secret = os.environ.get("DASHBOARD_SECRET", "")
+    if len(secret) < MIN_SECRET_LENGTH:
+        return JSONResponse(
+            {"detail": f"Set DASHBOARD_SECRET ({MIN_SECRET_LENGTH}+ characters) on the server."},
+            status_code=503,
+        )
+    sent = request.headers.get("authorization", "")
+    if not hmac.compare_digest(sent.encode(), f"Bearer {secret}".encode()):
+        return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+    return await call_next(request)
+
+
 @app.middleware("http")
 async def add_no_store(request, call_next):
     response = await call_next(request)
@@ -68,7 +88,7 @@ def _reset_client_loop():
 @app.get("/api/accounts")
 def api_accounts():
     if not os.environ.get("META_ACCESS_TOKEN"):
-        raise HTTPException(401, "META_ACCESS_TOKEN not set in server environment")
+        raise HTTPException(503, "META_ACCESS_TOKEN not set in server environment")
     return {"accounts": ACCOUNTS, "bm_id": BM_ID, "org_name": ORG_NAME}
 
 
