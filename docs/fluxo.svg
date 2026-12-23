@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 210" role="img" aria-label="Você pede em português ao Claude Code, que chama o servidor MCP, que fala com a Marketing API da Meta. O painel demo, com senha, usa a mesma API para o App Review.">
+  <style>
+    .box{fill:#f6f8fa;stroke:#d0d7de}.acc{fill:#ddf4ff;stroke:#54aeff}.ok{fill:#dafbe1;stroke:#4ac26b}.t{fill:#1f2328;font:600 16px system-ui,sans-serif}.s{fill:#59636e;font:13px system-ui,sans-serif}.l{stroke:#8c959f;stroke-width:2;fill:none}
+    @media (prefers-color-scheme: dark){.box{fill:#161b22;stroke:#30363d}.acc{fill:#0c2d6b;stroke:#1f6feb}.ok{fill:#0f3d1e;stroke:#2ea043}.t{fill:#e6edf3}.s{fill:#9198a1}.l{stroke:#6e7681}}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker></defs>
+
+  <rect class="box" x="10" y="20" width="180" height="70" rx="12"/>
+  <text class="t" x="100" y="51" text-anchor="middle">Você</text>
+  <text class="s" x="100" y="72" text-anchor="middle">pede em português</text>
+  <path class="l" d="M190 55H232" marker-end="url(#a)"/>
+  <rect class="acc" x="235" y="20" width="180" height="70" rx="12"/>
+  <text class="t" x="325" y="51" text-anchor="middle">Claude Code</text>
+  <text class="s" x="325" y="72" text-anchor="middle">com 3 skills</text>
+  <path class="l" d="M415 55H457" marker-end="url(#a)"/>
+  <rect class="acc" x="460" y="20" width="180" height="70" rx="12"/>
+  <text class="t" x="550" y="51" text-anchor="middle">Servidor MCP</text>
+  <text class="s" x="550" y="72" text-anchor="middle">só leitura por padrão</text>
+  <path class="l" d="M640 55H682" marker-end="url(#a)"/>
+  <rect class="ok" x="685" y="20" width="185" height="70" rx="12"/>
+  <text class="t" x="777" y="51" text-anchor="middle">Meta</text>
+  <text class="s" x="777" y="72" text-anchor="middle">Marketing API</text>
+
+  <rect class="box" x="235" y="125" width="405" height="70" rx="12"/>
+  <text class="t" x="437" y="156" text-anchor="middle">Painel demo (com senha)</text>
+  <text class="s" x="437" y="177" text-anchor="middle">para gravar o vídeo do App Review</text>
+  <path class="l" d="M640 160H777V93" marker-end="url(#a)"/>
+</svg>

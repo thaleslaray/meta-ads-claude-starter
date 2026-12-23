@@ -68,10 +68,16 @@ META_AD_ACCOUNTS=[{"id":"act_xxx","name":"Conta Principal","label":"Main"},{"id"
 ORG_NAME=Sua Empresa
 ```
 
-Ou rode o setup interativo que valida cada campo:
+Ou rode o setup interativo (pergunta só o token, o App Secret e o nome da empresa):
 
 ```bash
 ./scripts/setup.sh
+```
+
+Antes de abrir o `claude`, entregue as chaves ao terminal (o `.mcp.json` lê das variáveis de ambiente):
+
+```bash
+export $(grep -E '^META_(ACCESS_TOKEN|APP_SECRET)=' .env | xargs)
 ```
 
 ## 7. Testar localmente
@@ -81,7 +87,9 @@ cd dashboard
 npm install
 pip install -r requirements.txt
 npm run dev
-# em outra aba:
+# em outra aba, com as variáveis do .env e a senha do painel:
+export META_ACCESS_TOKEN=... META_AD_ACCOUNTS='[{"id":"act_xxx","name":"Conta","label":"Main"}]'
+export DASHBOARD_SECRET="$(openssl rand -hex 24)"; echo "$DASHBOARD_SECRET"
 cd dashboard/api && uvicorn index:app --reload --port 8000
 ```
 

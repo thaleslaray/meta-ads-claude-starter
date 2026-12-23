@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "meta-ads-mcp-codemode"
-version = "1.0.0"
+version = "1.1.0"
 description = "Meta Marketing API MCP server with FastMCP Code Mode — auto-generated from Meta's official SDK specs"
 readme = "README.md"
 license = "MIT"
