@@ -118,7 +118,7 @@ Provável causa: campanha usa Ad Set Budget Optimization (ABO). Budget precisa s
 
 ```bash
 # Veja se a campanha tem daily_budget:
-curl "https://seu-dominio/api/account/act_xxx/campaigns" | jq '.campaigns[] | select(.id=="ID") | .daily_budget'
+curl -H "Authorization: Bearer $DASHBOARD_SECRET" "https://seu-dominio/api/account/act_xxx/campaigns" | jq '.campaigns[] | select(.id=="ID") | .daily_budget'
 # Se for null, é ABO — ajuste no Meta Ads Manager
 ```
 

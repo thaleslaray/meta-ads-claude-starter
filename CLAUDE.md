@@ -92,6 +92,7 @@ META_APP_SECRET=           # App secret, nunca commitar
 META_BM_ID=                # Numeric Business Manager ID
 META_AD_ACCOUNTS=          # JSON array: [{"id":"act_xxx","name":"...","label":"..."}]
 ORG_NAME=                  # Nome do business (aparece no dashboard)
+DASHBOARD_SECRET=          # Senha do dashboard (16+ caracteres); sem ela a API recusa tudo
 ```
 
 ## Branding

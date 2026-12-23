@@ -21,7 +21,7 @@ function CampaignsContent() {
         <div className="h-[3px] w-10 bg-accent mt-6" />
       </div>
 
-      <CampaignsTable accountId={accountId} datePreset={datePreset} />
+      {accountId && <CampaignsTable accountId={accountId} datePreset={datePreset} />}
     </>
   );
 }
